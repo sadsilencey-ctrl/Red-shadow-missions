@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#09090b">
+    <meta name="description" content="RED SHADOW MISSIONS — safe daily missions, progress, and trusted check-ins.">
+    <title>RED SHADOW MISSIONS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#dashboard" aria-label="RED SHADOW dashboard">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>RED SHADOW <b>MISSIONS</b></span>
+        </a>
+        <span class="live-pill"><i></i> SYSTEM LIVE</span>
+      </header>
+
+      <main id="main-content">
+        <div id="preview-banner" class="preview-banner" hidden>Preview mode — open this app from Telegram to sync your account.</div>
+        <section id="dashboard" class="view active" aria-labelledby="welcome-title">
+          <div class="hero">
+            <div class="eyebrow"><span class="red-line"></span> FIELD OPERATIONS <span id="today-label"></span></div>
+            <h1 id="welcome-title">Welcome back,<br><span id="agent-name">Agent</span><span class="red-dot">.</span></h1>
+            <p class="hero-copy">Small moves. Clear mind. Every mission is designed for real life.</p>
+            <div class="hero-actions">
+              <button class="button button-primary" data-go="missions">View missions <span aria-hidden="true">↗</span></button>
+              <div class="level-chip"><span class="level-icon">✦</span><span><small>YOUR LEVEL</small><strong id="level-value">01</strong></span></div>
+            </div>
+          </div>
+
+          <div class="stats-grid" aria-label="Agent progress">
+            <article class="stat-card"><span class="stat-label">TOTAL XP</span><strong id="xp-value">0</strong><span class="stat-foot">Keep your momentum</span></article>
+            <article class="stat-card"><span class="stat-label">MISSIONS DONE</span><strong id="completed-value">0</strong><span class="stat-foot">Every step counts</span></article>
+            <article class="stat-card"><span class="stat-label">TODAY'S OPS</span><strong id="daily-count">03</strong><span class="stat-foot">Fresh every day</span></article>
+          </div>
+
+          <div class="section-heading">
+            <div><span class="eyebrow">YOUR NEXT MOVE</span><h2>Daily missions</h2></div>
+            <button class="text-button" data-go="missions">View all <span aria-hidden="true">→</span></button>
+          </div>
+          <div id="daily-preview" class="mission-grid"></div>
+          <div class="quote-card"><span class="quote-mark">“</span><p>The quietest progress is still progress.</p><span class="quote-caption">RED SHADOW FIELD NOTE 001</span></div>
+        </section>
+
+        <section id="missions" class="view" aria-labelledby="missions-title">
+          <div class="page-heading"><div class="eyebrow"><span class="red-line"></span> FIELD OPERATIONS</div><h1 id="missions-title">Mission board<span class="red-dot">.</span></h1><p>Choose a safe, everyday mission and make it your own.</p></div>
+          <div class="filter-row">
+            <button class="filter-button selected" data-filter="all">All missions</button>
+            <button class="filter-button" data-filter="daily">Daily</button>
+            <button class="filter-button" data-filter="standard">Field missions</button>
+          </div>
+          <div id="mission-list" class="mission-grid mission-grid-wide"></div>
+        </section>
+
+        <section id="history" class="view" aria-labelledby="history-title">
+          <div class="page-heading"><div class="eyebrow"><span class="red-line"></span> YOUR RECORD</div><h1 id="history-title">Mission history<span class="red-dot">.</span></h1><p>Your completed missions, one good step at a time.</p></div>
+          <div id="history-list" class="history-list"></div>
+        </section>
+
+        <section id="profile" class="view" aria-labelledby="profile-title">
+          <div class="page-heading"><div class="eyebrow"><span class="red-line"></span> AGENT FILE</div><h1 id="profile-title">Your profile<span class="red-dot">.</span></h1><p>Your progress is private to your Telegram account.</p></div>
+          <article class="profile-card">
+            <div class="avatar" id="avatar-initials">A</div>
+            <div><span class="eyebrow">FIELD AGENT</span><h2 id="profile-name">Agent</h2><p id="profile-handle">Telegram Mini App</p></div>
+          </article>
+          <div class="stats-grid profile-stats">
+            <article class="stat-card"><span class="stat-label">CURRENT LEVEL</span><strong id="profile-level">01</strong><span class="stat-foot">Earn XP with missions</span></article>
+            <article class="stat-card"><span class="stat-label">EXPERIENCE</span><strong id="profile-xp">0 XP</strong><span class="stat-foot">Private progress record</span></article>
+          </div>
+        </section>
+
+        <section id="alerts" class="view" aria-labelledby="alerts-title">
+          <div class="page-heading"><div class="eyebrow"><span class="red-line"></span> TRUSTED CONTACTS</div><h1 id="alerts-title">Alert center<span class="red-dot">.</span></h1><p>Request a check-in from your configured trusted recipients. No public or emergency-service alerts are sent.</p></div>
+          <article class="alert-card">
+            <div class="alert-icon" aria-hidden="true">!</div>
+            <div class="alert-copy"><h2>Trusted check-in</h2><p>Your configured contacts will receive a message asking them to contact you. Sending requires a second confirmation.</p></div>
+            <button id="send-alert" class="button button-danger">Request check-in</button>
+            <p id="alert-feedback" class="alert-feedback" role="status" aria-live="polite"></p>
+          </article>
+          <div class="section-heading alert-history-heading"><div><span class="eyebrow">DELIVERY RECORD</span><h2>Recent alerts</h2></div></div>
+          <div id="alert-history" class="history-list"></div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-tab="dashboard"><span aria-hidden="true">⌂</span><small>Home</small></button>
+        <button class="nav-item" data-tab="missions"><span aria-hidden="true">▤</span><small>Missions</small></button>
+        <button class="nav-item" data-tab="history"><span aria-hidden="true">◷</span><small>History</small></button>
+        <button class="nav-item" data-tab="alerts"><span aria-hidden="true">!</span><small>Alerts</small></button>
+        <button class="nav-item" data-tab="profile"><span aria-hidden="true">◉</span><small>Profile</small></button>
+      </nav>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>
